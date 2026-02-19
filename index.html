@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone - Stream Your Entertainment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <!-- Netflix Logo -->
+            <div class="navbar-logo">
+                <span class="logo-text">NETFLIX</span>
+            </div>
+            <!-- Sign In Button -->
+            <button class="signin-btn" onclick="openLoginModal()">Sign In</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Video Background -->
+        <video autoplay muted loop playsinline preload="auto" class="hero-video" poster="">
+            <source src="https://assets.mixkit.co/active_storage/videos/28029/28029-720.mp4" type="video/mp4">
+        </video>
+        
+        <!-- Dark Overlay -->
+        <div class="hero-overlay"></div>
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <h1 class="hero-title">Unlimited movies, TV shows and more</h1>
+            <p class="hero-subtitle">Watch anywhere. Cancel anytime.</p>
+            
+            <!-- Email Input Section -->
+            <div class="hero-email-section">
+                <input 
+                    type="email" 
+                    class="hero-email-input" 
+                    placeholder="Email address" 
+                    id="heroEmail"
+                >
+                <button class="hero-btn" onclick="handleGetStarted()">Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Animation -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Loading your content...</p>
+    </div>
+
+    <!-- Movie Rows Section -->
+    <section class="content-section">
+        <!-- Trending Now Row -->
+        <div class="movie-row">
+            <h2 class="row-title">🔥 Trending Now</h2>
+            <div class="row-container">
+                <button class="scroll-btn scroll-left" onclick="scrollRow(this, -1)">&#10094;</button>
+                <div class="movies-wrapper" data-row="0">
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=1" alt="Movie 1" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Quantum Realm</h3>
+                            <p>⭐ 8.5</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=2" alt="Movie 2" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Shadow Peak</h3>
+                            <p>⭐ 7.8</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=3" alt="Movie 3" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Neon Nights</h3>
+                            <p>⭐ 8.2</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=4" alt="Movie 4" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>The Last Fight</h3>
+                            <p>⭐ 7.9</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=5" alt="Movie 5" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Time Thieves</h3>
+                            <p>⭐ 8.0</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=6" alt="Movie 6" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Echo Protocol</h3>
+                            <p>⭐ 7.6</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="scroll-btn scroll-right" onclick="scrollRow(this, 1)">&#10095;</button>
+            </div>
+        </div>
+
+        <!-- Top Rated Row -->
+        <div class="movie-row">
+            <h2 class="row-title">⭐ Top Rated</h2>
+            <div class="row-container">
+                <button class="scroll-btn scroll-left" onclick="scrollRow(this, -1)">&#10094;</button>
+                <div class="movies-wrapper" data-row="1">
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=7" alt="Top 1" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Stellar Journey</h3>
+                            <p>⭐ 9.2</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=8" alt="Top 2" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>The Awakening</h3>
+                            <p>⭐ 8.9</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=9" alt="Top 3" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Dark Horizon</h3>
+                            <p>⭐ 8.7</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=10" alt="Top 4" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Golden Hour</h3>
+                            <p>⭐ 8.8</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=11" alt="Top 5" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Midnight Dream</h3>
+                            <p>⭐ 8.6</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=12" alt="Top 6" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Uprising</h3>
+                            <p>⭐ 8.4</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="scroll-btn scroll-right" onclick="scrollRow(this, 1)">&#10095;</button>
+            </div>
+        </div>
+
+        <!-- Action Movies Row -->
+        <div class="movie-row">
+            <h2 class="row-title">💥 Action Movies</h2>
+            <div class="row-container">
+                <button class="scroll-btn scroll-left" onclick="scrollRow(this, -1)">&#10094;</button>
+                <div class="movies-wrapper" data-row="2">
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=13" alt="Action 1" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Explosive Force</h3>
+                            <p>⭐ 7.9</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=14" alt="Action 2" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Agent X</h3>
+                            <p>⭐ 8.1</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=15" alt="Action 3" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Bullet Storm</h3>
+                            <p>⭐ 7.7</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=16" alt="Action 4" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Inferno Rise</h3>
+                            <p>⭐ 8.0</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=17" alt="Action 5" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Critical Strike</h3>
+                            <p>⭐ 7.8</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=18" alt="Action 6" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Velocity</h3>
+                            <p>⭐ 8.2</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="scroll-btn scroll-right" onclick="scrollRow(this, 1)">&#10095;</button>
+            </div>
+        </div>
+
+        <!-- Comedy Row -->
+        <div class="movie-row">
+            <h2 class="row-title">😂 Comedy</h2>
+            <div class="row-container">
+                <button class="scroll-btn scroll-left" onclick="scrollRow(this, -1)">&#10094;</button>
+                <div class="movies-wrapper" data-row="3">
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=19" alt="Comedy 1" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Laugh Track</h3>
+                            <p>⭐ 7.5</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=20" alt="Comedy 2" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Silly Situations</h3>
+                            <p>⭐ 7.3</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=21" alt="Comedy 3" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Hilarious Adventure</h3>
+                            <p>⭐ 7.6</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=22" alt="Comedy 4" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Funniest Ever</h3>
+                            <p>⭐ 8.0</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=23" alt="Comedy 5" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>LOL Fest</h3>
+                            <p>⭐ 7.9</p>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal(this)">
+                        <img src="https://picsum.photos/300/450?random=24" alt="Comedy 6" class="movie-poster">
+                        <div class="movie-info">
+                            <h3>Ridiculous Capers</h3>
+                            <p>⭐ 7.4</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="scroll-btn scroll-right" onclick="scrollRow(this, 1)">&#10095;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Movie Details Modal -->
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div class="modal-body">
+                <img class="modal-poster" id="modalPoster" src="" alt="Movie Poster">
+                <div class="modal-details">
+                    <h2 id="modalTitle" class="modal-title">Movie Title</h2>
+                    <p id="modalRating" class="modal-rating">⭐ 8.5 / 10</p>
+                    <p id="modalDescription" class="modal-description">
+                        This is a placeholder description for the movie. Click on any movie poster to see more details about it. 
+                        In a real application, this would contain the full movie plot and synopsis.
+                    </p>
+                    <div class="modal-buttons">
+                        <button class="modal-play-btn" onclick="playMovie()">► Play</button>
+                        <button class="modal-add-btn" onclick="addToWatchlist()">+ My List</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal (Bonus Feature) -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content login-form">
+            <button class="modal-close" onclick="closeLoginModal()">×</button>
+            <div class="login-header">
+                <h1 class="login-logo">NETFLIX</h1>
+            </div>
+            <form class="login-form-content" onsubmit="handleLogin(event)">
+                <h2>Sign In</h2>
+                <input 
+                    type="email" 
+                    placeholder="Email or phone number" 
+                    class="login-input" 
+                    required
+                >
+                <input 
+                    type="password" 
+                    placeholder="Password" 
+                    class="login-input" 
+                    required
+                >
+                <button type="submit" class="login-submit-btn">Sign In</button>
+                <div class="login-footer">
+                    <label>
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <p>New to Netflix? <a href="#" onclick="event.preventDefault()">Sign up now</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">NETFLIX</div>
+            
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Jobs</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Netflix Clone. Made with ❤️ by a Developer.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
